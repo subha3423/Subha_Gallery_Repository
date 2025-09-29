@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Image Gallery</title>
+    <style>
+        /* --- Global Styles & Setup --- */
+        :root {
+            --primary-color: #008cba; /* Professional Cyan */
+            --bg-color: #f0f4f7;
+            --card-bg: #ffffff;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Header Styling --- */
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            padding-top: 20px;
+        }
+
+        /* --- CSS Grid Gallery Layout --- */
+        .gallery {
+            display: grid;
+            /* * DESKTOP LAYOUT (3 columns): 
+             * Set minmax to create three equally sized columns (1fr)
+             */
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px; /* Space between grid items */
+        }
+
+        .gallery-item {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden; /* Ensures image corners match card corners */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            /* * This maintains a consistent aspect ratio (1:1 square) 
+             * across all images, improving visual flow.
+             */
+            aspect-ratio: 1/1; 
+            display: block;
+            object-fit: cover; /* Ensures image covers the area without distortion */
+        }
+
+        .image-caption {
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+        
+        /* --- Responsive Media Query --- */
+
+        @media (max-width: 900px) {
+            /* * TABLET LAYOUT (2 columns): 
+             * Adjust to 2 columns for medium screens 
+             */
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            /* * MOBILE LAYOUT (1 column): 
+             * Collapse to a single column for small screens 
+             */
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>My Responsive Photography Showcase</h1>
+        
+        <div class="gallery">
+            <!-- Item 1 -->
+            <div class="gallery-item">
+                <!-- Placeholder Image (600x600 square) -->
+                <img src="https://placehold.co/600x600/008cba/ffffff?text=Landscape+View" alt="Placeholder image of a landscape">
+                <div class="image-caption">Landscape View</div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="gallery-item">
+                <img src="https://placehold.co/600x600/34A853/ffffff?text=City+Lights" alt="Placeholder image of city lights">
+                <div class="image-caption">City Lights</div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="gallery-item">
+                <img src="https://placehold.co/600x600/FBBC05/ffffff?text=Nature+Trail" alt="Placeholder image of a nature trail">
+                <div class="image-caption">Nature Trail</div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="gallery-item">
+                <img src="https://placehold.co/600x600/EA4335/ffffff?text=Abstract+Art" alt="Placeholder image of abstract art">
+                <div class="image-caption">Abstract Art</div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="gallery-item">
+                <img src="https://placehold.co/600x600/3b5998/ffffff?text=Portrait+Study" alt="Placeholder image of a portrait">
+                <div class="image-caption">Portrait Study</div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="gallery-item">
+                <img src="https://placehold.co/600x600/ff4081/ffffff?text=Minimalist+Design" alt="Placeholder image of minimalist design">
+                <div class="image-caption">Minimalist Design</div>
+            </div>
+            
+        </div>
+    </div>
+
+</body>
+</html>
